@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String   @default("Admin")
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model Slide {
+  id        String   @id @default(cuid())
+  eyebrow   String   @default("")
+  title     String
+  subtitle  String   @default("")
+  image     String
+  sortOrder Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Service {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  summary     String
+  description String    @default("")
+  features    String    @default("")
+  icon        String    @default("sign")
+  image       String    @default("")
+  sortOrder   Int       @default(0)
+  published   Boolean   @default(true)
+  seoTitle    String    @default("")
+  seoDesc     String    @default("")
+  projects    Project[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  client      String   @default("")
+  location    String   @default("")
+  description String   @default("")
+  image       String
+  serviceId   String?
+  service     Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  featured    Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([serviceId])
+}
+
+model Client {
+  id        String   @id @default(cuid())
+  name      String
+  logo      String   @default("")
+  category  String   @default("Direct Client")
+  website   String   @default("")
+  sortOrder Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Machine {
+  id          String   @id @default(cuid())
+  name        String
+  model       String   @default("")
+  description String   @default("")
+  image       String
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  company   String   @default("")
+  quote     String
+  sortOrder Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Enquiry {
+  id           String   @id @default(cuid())
+  name         String
+  company      String   @default("")
+  phone        String
+  email        String   @default("")
+  service      String   @default("")
+  location     String   @default("")
+  size         String   @default("")
+  deadline     String   @default("")
+  message      String
+  attachmentId String?
+  source       String   @default("quote")
+  status       String   @default("new")
+  notes        String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  filename  String
+  mime      String
+  size      Int
+  data      Bytes
+  isPrivate Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
