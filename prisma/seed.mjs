@@ -2,7 +2,9 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
-const prisma = new PrismaClient();
+const url =
+  process.env.DATABASE_URL || process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL || process.env.STORAGE_URL || process.env.NEON_DATABASE_URL;
+const prisma = new PrismaClient(url ? { datasourceUrl: url } : undefined);
 const P = (f) => `/images/projects/${f}.jpg`;
 
 const services = [
