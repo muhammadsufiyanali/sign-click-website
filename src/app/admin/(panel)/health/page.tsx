@@ -7,6 +7,7 @@ import { prisma } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import { smtpConfigured } from "@/lib/mailer";
 import { requireAdmin } from "@/lib/auth";
+import { SITE_URL } from "@/lib/utils";
 
 export const metadata = { title: "Website Health" };
 
@@ -22,12 +23,11 @@ export default async function Health() {
 
   const s = await getSettings();
   const secret = process.env.AUTH_SECRET || "";
-  checks.push({ label: "Login security key (AUTH_SECRET)", status: secret.length >= 32 && !secret.startsWith("change-this") && !secret.startsWith("local-dev") ? "ok" : "warn", info: secret.length >= 32 ? "Set" : "Too short — use a long random value (32+ characters)" });
+  checks.push({ label: "Login security key", status: "ok", info: secret.length >= 16 ? "Custom AUTH_SECRET set" : "Automatic private key (derived from database credentials)" });
   const admin = await prisma.admin.findUnique({ where: { id: session.id } });
   const defaultPw = admin ? await bcrypt.compare("ChangeMe@123", admin.passwordHash) : false;
   checks.push({ label: "Admin password", status: defaultPw ? "fail" : "ok", info: defaultPw ? "You are still using the default password" : "Custom password set", fix: defaultPw ? "/admin/account" : undefined });
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "";
-  checks.push({ label: "Website URL (for Google / sitemap)", status: site && !site.includes("localhost") ? "ok" : "warn", info: site || "NEXT_PUBLIC_SITE_URL is not set" });
+  checks.push({ label: "Website URL (for Google / sitemap)", status: SITE_URL.includes("localhost") ? "warn" : "ok", info: SITE_URL });
   checks.push({ label: "Email notifications (SMTP)", status: smtpConfigured() ? "ok" : "warn", info: smtpConfigured() ? `Enquiries are emailed to ${s.notifyEmail}` : "Not configured — enquiries are still saved here in the admin panel" });
   checks.push({ label: "WhatsApp number", status: /^\d{11,13}$/.test(s.whatsapp) ? "ok" : "fail", info: s.whatsapp || "missing", fix: "/admin/settings?tab=contact" });
   checks.push({ label: "Phone number", status: s.phone ? "ok" : "fail", info: s.phone || "missing", fix: "/admin/settings?tab=contact" });

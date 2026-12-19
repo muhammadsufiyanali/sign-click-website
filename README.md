@@ -35,10 +35,10 @@ Full-stack **Next.js 15** app: public website + REST APIs + PostgreSQL database 
 | --- | --- |
 | `DATABASE_URL` | Postgres connection string (added by Neon integration — `POSTGRES_URL` / `POSTGRES_PRISMA_URL` names are also accepted) |
 | `DIRECT_URL` | *optional* — non-pooled connection string (falls back to `DATABASE_URL_UNPOOLED` / `DATABASE_URL`) |
-| `AUTH_SECRET` | a long random string (32+ characters) |
-| `ADMIN_EMAIL` | first admin login email |
-| `ADMIN_PASSWORD` | first admin password |
-| `NEXT_PUBLIC_SITE_URL` | `https://your-domain.com` |
+| `AUTH_SECRET` | *optional* — long random string; if empty a private key is derived from the database credentials |
+| `ADMIN_EMAIL` | *optional* — first admin email (default `admin@signclickgraphix.com`) |
+| `ADMIN_PASSWORD` | *optional* — first admin password (default `ChangeMe@123`, change it after login) |
+| `NEXT_PUBLIC_SITE_URL` | *optional* — `https://your-domain.com` (defaults to the Vercel production URL) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | *optional* — email alerts for new enquiries (e.g. Gmail: `smtp.gmail.com`, `465`, gmail address, an App Password) |
 
 > If the build log says **DATABASE NOT CONNECTED**, the database is not linked to the project yet — connect it in Storage (Production + Preview) and click **Redeploy**.

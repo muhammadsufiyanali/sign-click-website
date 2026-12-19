@@ -1,14 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { jwtVerify } from "jose";
+import { authKey } from "@/lib/auth-key";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (pathname.startsWith("/admin/login")) return NextResponse.next();
   const token = req.cookies.get("scg_admin")?.value;
   let ok = false;
-  if (token && process.env.AUTH_SECRET) {
+  if (token) {
     try {
-      await jwtVerify(token, new TextEncoder().encode(process.env.AUTH_SECRET));
+      await jwtVerify(token, await authKey());
       ok = true;
     } catch {}
   }

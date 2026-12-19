@@ -1,15 +1,11 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { authKey } from "./auth-key";
 
 export const SESSION_COOKIE = "scg_admin";
 const MAX_AGE = 60 * 60 * 24 * 7;
 
-function key() {
-  const s = process.env.AUTH_SECRET;
-  if (!s || s.length < 16) throw new Error("AUTH_SECRET env variable is missing or too short");
-  return new TextEncoder().encode(s);
-}
 
 export async function createSession(admin: { id: string; email: string }) {
   const token = await new SignJWT({ email: admin.email })
@@ -17,7 +13,7 @@ export async function createSession(admin: { id: string; email: string }) {
     .setSubject(admin.id)
     .setIssuedAt()
     .setExpirationTime(`${MAX_AGE}s`)
-    .sign(key());
+    .sign(await authKey());
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -30,7 +26,7 @@ export async function createSession(admin: { id: string; email: string }) {
 export async function verifyToken(token?: string) {
   if (!token) return null;
   try {
-    const { payload } = await jwtVerify(token, key());
+    const { payload } = await jwtVerify(token, await authKey());
     return { id: payload.sub as string, email: payload.email as string };
   } catch {
     return null;
