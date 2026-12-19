@@ -55,7 +55,7 @@ export default function QuoteForm({ services, whatsapp, compact = false, default
     );
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5 rounded-3xl border border-ink/10 bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-10" noValidate={false}>
+    <form onSubmit={onSubmit} className="grid min-w-0 grid-cols-1 gap-5 rounded-3xl border border-ink/10 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-10" noValidate={false}>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <div><label className="label" htmlFor="q-name">Full name *</label><input id="q-name" name="name" required maxLength={100} className="input" placeholder="Your name" /></div>
       <div><label className="label" htmlFor="q-company">Company</label><input id="q-company" name="company" maxLength={120} className="input" placeholder="Company / brand" /></div>
@@ -79,8 +79,8 @@ export default function QuoteForm({ services, whatsapp, compact = false, default
       <div className="sm:col-span-2"><label className="label" htmlFor="q-message">Project details *</label><textarea id="q-message" name="message" required rows={5} maxLength={3000} className="input resize-y" placeholder="Tell us about your project — type of sign/print, material, illumination, installation needs…" /></div>
       {!compact && (
         <div className="sm:col-span-2">
-          <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-ink/20 px-4 py-4 text-sm text-ink/60 transition hover:border-brand hover:text-brand">
-            <Paperclip className="size-4" />
+          <label className="flex min-w-0 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-ink/20 px-4 py-4 text-sm text-ink/60 transition hover:border-brand hover:text-brand">
+            <Paperclip className="size-4 shrink-0" />
             <span className="truncate">{fileName || "Attach artwork, logo or site photo (optional · JPG, PNG, PDF · max 4 MB)"}</span>
             <input type="file" name="attachment" accept="image/*,application/pdf" className="hidden" onChange={(e) => setFileName(e.target.files?.[0]?.name || "")} />
           </label>

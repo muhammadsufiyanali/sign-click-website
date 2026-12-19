@@ -42,7 +42,7 @@ export default async function Contact() {
             </a>
           </div>
 
-          <div className="mt-16 grid gap-10 lg:grid-cols-2">
+          <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-2">
             <div>
               <p className="eyebrow">Send a message</p>
               <h2 className="h-display mt-4 mb-8 text-4xl sm:text-5xl">How can we help?</h2>

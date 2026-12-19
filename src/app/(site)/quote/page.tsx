@@ -20,7 +20,7 @@ export default async function QuotePage() {
     <>
       <PageHero title="Request a quotation" eyebrow="Free estimate" text="Tell us about your project. The more detail you share, the more accurate our quotation will be." image="/images/projects/deluxe-holidays-led-signs.jpg" crumbs={[{ label: "Get a Quote" }]} />
       <section className="bg-mist py-20">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_340px]">
+        <div className="container-x grid grid-cols-1 gap-10 lg:grid-cols-[1fr_340px]">
           <QuoteForm services={services.map((x) => x.title)} whatsapp={s.whatsapp} />
           <aside className="space-y-5">
             {[
